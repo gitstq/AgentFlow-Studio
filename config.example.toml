@@ -1,0 +1,40 @@
+# AgentFlow Studio Configuration Example
+# Copy this file to config.toml and fill in your values
+
+[server]
+host = "0.0.0.0"
+port = 8000
+workers = 1
+reload = false
+
+[database]
+path = "agentflow.db"
+
+[execution]
+max_parallel_nodes = 5
+execution_timeout = 3600  # seconds
+node_timeout = 300  # seconds
+
+[agents.openai]
+api_key = ""  # Your OpenAI API key
+model = "gpt-4o"
+default = false
+
+[agents.anthropic]
+api_key = ""  # Your Anthropic API key
+model = "claude-sonnet-4-20250514"
+default = true
+
+[agents.google]
+api_key = ""  # Your Google API key
+model = "gemini-2.0-flash"
+default = false
+
+[logging]
+level = "INFO"
+format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+file = "agentflow.log"
+
+[ui]
+theme = "dark"
+language = "en"

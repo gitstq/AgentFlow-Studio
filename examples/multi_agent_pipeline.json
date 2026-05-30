@@ -1,0 +1,89 @@
+{
+  "name": "Multi-Agent Research Pipeline",
+  "description": "A multi-agent workflow for research tasks with parallel processing",
+  "version": "1.0.0",
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Start",
+      "type": "start",
+      "position": {"x": 100, "y": 300}
+    },
+    {
+      "id": "research-agent",
+      "name": "Research Agent",
+      "type": "agent",
+      "position": {"x": 300, "y": 200},
+      "agent_provider": "anthropic",
+      "agent_model": "claude-sonnet-4-20250514",
+      "agent_prompt": "You are a research assistant. Analyze the following topic and provide key insights:\n\nTopic: {{input}}\n\nProvide a structured analysis with main points.",
+      "config": {
+        "temperature": 0.5,
+        "max_tokens": 2048
+      }
+    },
+    {
+      "id": "fact-checker",
+      "name": "Fact Checker",
+      "type": "agent",
+      "position": {"x": 300, "y": 400},
+      "agent_provider": "openai",
+      "agent_model": "gpt-4o",
+      "agent_prompt": "Review the following research output for accuracy and completeness:\n\n{{research-agent.agent_response}}\n\nProvide corrections if needed.",
+      "config": {
+        "temperature": 0.3,
+        "max_tokens": 1024
+      }
+    },
+    {
+      "id": "synthesizer",
+      "name": "Synthesizer",
+      "type": "agent",
+      "position": {"x": 500, "y": 300},
+      "agent_provider": "google",
+      "agent_model": "gemini-2.0-flash",
+      "agent_prompt": "Synthesize the following research and fact-check into a final report:\n\nResearch: {{research-agent.agent_response}}\n\nFact Check: {{fact-checker.agent_response}}\n\nProvide a comprehensive final summary.",
+      "config": {
+        "temperature": 0.6,
+        "max_tokens": 2048
+      }
+    },
+    {
+      "id": "end",
+      "name": "End",
+      "type": "end",
+      "position": {"x": 700, "y": 300}
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "research-agent"
+    },
+    {
+      "id": "e2",
+      "source": "start",
+      "target": "fact-checker"
+    },
+    {
+      "id": "e3",
+      "source": "research-agent",
+      "target": "synthesizer"
+    },
+    {
+      "id": "e4",
+      "source": "fact-checker",
+      "target": "synthesizer"
+    },
+    {
+      "id": "e5",
+      "source": "synthesizer",
+      "target": "end"
+    }
+  ],
+  "variables": {
+    "default_topic": "The impact of AI on software development"
+  },
+  "tags": ["research", "multi-agent", "pipeline", "parallel"]
+}

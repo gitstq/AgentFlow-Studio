@@ -1,0 +1,48 @@
+{
+  "name": "Simple Chat Agent",
+  "description": "A basic single-agent chat workflow demonstrating AgentFlow Studio capabilities",
+  "version": "1.0.0",
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Start",
+      "type": "start",
+      "position": {"x": 100, "y": 200}
+    },
+    {
+      "id": "chat-agent",
+      "name": "Chat Agent",
+      "type": "agent",
+      "position": {"x": 300, "y": 200},
+      "agent_provider": "anthropic",
+      "agent_model": "claude-sonnet-4-20250514",
+      "agent_prompt": "You are a helpful AI assistant. Please respond to the following input in a friendly and informative manner:\n\n{{input}}",
+      "config": {
+        "temperature": 0.7,
+        "max_tokens": 2048
+      }
+    },
+    {
+      "id": "end",
+      "name": "End",
+      "type": "end",
+      "position": {"x": 500, "y": 200}
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "chat-agent"
+    },
+    {
+      "id": "e2",
+      "source": "chat-agent",
+      "target": "end"
+    }
+  ],
+  "variables": {
+    "default_input": "Hello, how can you help me today?"
+  },
+  "tags": ["chat", "agent", "demo"]
+}
